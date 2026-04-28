@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: #191111;
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-inverse-on-surface: #382e2e;
+  --color-inverse-primary: #6a5f00;
+  --color-inverse-surface: #efdfde;
+  --color-on-background: #efdfde;
+  --color-on-error: #690005;
+  --color-on-error-container: #ffdad6;
+  --color-on-primary: #373100;
+  --color-on-primary-container: #433b00;
+  --color-on-primary-fixed: #201c00;
+  --color-on-primary-fixed-variant: #504700;
+  --color-on-secondary: #353021;
+  --color-on-secondary-container: #c0b8a3;
+  --color-on-secondary-fixed: #1f1b0e;
+  --color-on-secondary-fixed-variant: #4c4636;
+  --color-on-surface: #efdfde;
+  --color-on-surface-variant: #ccc6b2;
+  --color-on-tertiary: #670502;
+  --color-on-tertiary-container: #76120a;
+  --color-on-tertiary-fixed: #410000;
+  --color-on-tertiary-fixed-variant: #871f15;
+  --color-outline: #96917e;
+  --color-outline-variant: #4a4737;
+  --color-primary: #d8c860;
+  --color-primary-container: #b5a642;
+  --color-primary-fixed: #f5e479;
+  --color-primary-fixed-dim: #d8c860;
+  --color-secondary: #cec6b1;
+  --color-secondary-container: #4e4938;
+  --color-secondary-fixed: #ebe2cc;
+  --color-secondary-fixed-dim: #cec6b1;
+  --color-surface: #191111;
+  --color-surface-bright: #413737;
+  --color-surface-container: #261d1e;
+  --color-surface-container-high: #312828;
+  --color-surface-container-highest: #3c3232;
+  --color-surface-container-low: #221a1a;
+  --color-surface-container-lowest: #140c0c;
+  --color-surface-dim: #191111;
+  --color-surface-tint: #d8c860;
+  --color-surface-variant: #3c3232;
+  --color-tertiary: #ffb4a8;
+  --color-tertiary-container: #ff7f6c;
+  --color-tertiary-fixed: #ffdad4;
+  --color-tertiary-fixed-dim: #ffb4a8;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-space-grotesk), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    position: relative;
+    /* Prevent horizontal scroll from noise */
+    overflow-x: hidden;
+  }
+  
+  /* Signature Texture: Global noise filter for film grain effect */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .shadow-ambient {
+    box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.5);
+  }
+  .gradient-gold {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+  }
+  .glass-panel {
+    backdrop-filter: blur(16px);
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  }
+  /* Fallback ghost border */
+  .border-ghost {
+    border: 1px solid color-mix(in srgb, var(--color-outline-variant) 15%, transparent);
+  }
+  /* Ghost background (for dividers) */
+  .bg-ghost {
+    background-color: color-mix(in srgb, var(--color-outline-variant) 15%, transparent);
+  }
+}
